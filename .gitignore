@@ -1,5 +1,5 @@
 node_modules/
 coverage/
+mochawesome-report/
 .DS_Store
 *.log
-

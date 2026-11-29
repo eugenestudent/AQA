@@ -2,10 +2,14 @@
   "name": "wallet-transaction-unit-tests",
   "version": "1.0.0",
   "description": "Unit testing a wallet debit transaction validator using Mocha and Chai",
-  "type": "module",
   "main": "src/walletTransaction.js",
   "scripts": {
-    "test": "mocha"
+    "test": "mocha --require @babel/register --reporter mochawesome",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "coverage": "c8 --reporter=text --reporter=html npm test",
+    "coverage:check": "c8 --check-coverage --lines 80 --functions 80 --branches 80 npm test",
+    "prepare": "husky"
   },
   "keywords": [
     "mocha",
@@ -16,7 +20,16 @@
   ],
   "license": "MIT",
   "devDependencies": {
+    "@babel/core": "^8.1.4",
+    "@babel/preset-env": "^8.1.4",
+    "@babel/register": "^8.1.2",
+    "@eslint/js": "^10.0.1",
+    "c8": "^12.0.0",
     "chai": "^6.3.0",
-    "mocha": "^12.0.3"
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "husky": "^9.1.7",
+    "mocha": "^12.0.3",
+    "mochawesome": "^8.1.1"
   }
 }

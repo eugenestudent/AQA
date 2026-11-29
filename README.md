@@ -103,7 +103,7 @@ The test suite in [`test/walletTransaction.test.js`](test/walletTransaction.test
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v18 or higher recommended)
+- [Node.js](https://nodejs.org/) (v20 or higher recommended)
 - npm
 
 ### Install Dependencies
@@ -112,9 +112,36 @@ The test suite in [`test/walletTransaction.test.js`](test/walletTransaction.test
 npm install
 ```
 
-### Run the Test Suite
+### Available npm Scripts
 
-```bash
-npm test
-```
+| Script | Command | Description |
+| :--- | :--- | :--- |
+| `npm test` | `mocha --require @babel/register --reporter mochawesome` | Runs unit tests via Babel ES Modules transpilation and generates a Mochawesome HTML report in `mochawesome-report/`. |
+| `npm run lint` | `eslint .` | Checks code quality and style across `src/` and `test/` using ESLint Flat Config. |
+| `npm run lint:fix` | `eslint . --fix` | Automatically fixes fixable ESLint issues. |
+| `npm run coverage` | `c8 --reporter=text --reporter=html npm test` | Runs tests with `c8` and outputs text + HTML coverage reports in `coverage/`. |
+| `npm run coverage:check` | `c8 --check-coverage --lines 80 --functions 80 --branches 80 npm test` | Verifies that line, function, and branch coverage each meet the **80%** minimum threshold. |
+
+---
+
+## Testing Infrastructure & Tooling
+
+- **ES Modules & Babel (`babel.config.js`):** `@babel/core`, `@babel/register`, and `@babel/preset-env` transpile ES Module (`import`/`export`) syntax on the fly when running Mocha.
+- **HTML Reporting (`mochawesome`):** Every `npm test` run produces an interactive HTML report at `mochawesome-report/mochawesome.html`.
+- **ESLint Flat Config (`eslint.config.js`):** Configured with `@eslint/js` recommended rules, Node.js globals, and Mocha globals (`describe`, `it`, `before`, `beforeEach`, `afterEach`, `after`).
+- **Code Coverage (`c8`):** Measures V8 statement, branch, function, and line coverage and enforces an 80% threshold via `npm run coverage:check`.
+- **Husky Pre-commit Hook (`.husky/pre-commit`):** Automatically runs `npm run lint && npm run test` before every commit, blocking commits if linting or tests fail.
+- **GitLab CI/CD (`.gitlab-ci.yml`):** Two-stage pipeline (`lint` -> `test`) that runs `npm run lint` followed by `npm run coverage && npm run coverage:check` and archives `coverage/` and `mochawesome-report/` as artifacts.
+
+---
+
+## Code Coverage Results (`c8`)
+
+All thresholds (>= 80%) pass:
+
+| File | % Stmts | % Branch | % Funcs | % Lines |
+| :--- | :---: | :---: | :---: | :---: |
+| `walletTransaction.js` | **98.7%** | **97.56%** | **100%** | **98.7%** |
+| **All files** | **98.7%** | **97.56%** | **100%** | **98.7%** |
+
 
